@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Sayang ❤</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- GOOGLE FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600&family=Fredoka+One&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ===== BODY ===== */
+body{
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb,#a6c1ee);
+    overflow-x:hidden;
+    color:#fff;
+    font-family:'Baloo 2', cursive;
+}
+
+/* ===== BACKGROUND ===== */
+.confetti,.balloon,.flower{
+    position:fixed;
+    z-index:1;
+    pointer-events:none;
+}
+
+.confetti{
+    top:-10px;
+    width:10px;
+    height:10px;
+    animation:fall 5s linear infinite;
+}
+@keyframes fall{
+    to{transform:translateY(110vh) rotate(360deg);}
+}
+
+.balloon{
+    bottom:-150px;
+    width:60px;
+    height:80px;
+    border-radius:50%;
+    animation:float 12s infinite;
+}
+@keyframes float{
+    to{transform:translateY(-120vh);}
+}
+
+.flower{
+    font-size:30px;
+    animation:spin 10s linear infinite;
+}
+@keyframes spin{
+    to{transform:rotate(360deg);}
+}
+
+/* ===== PAGE ===== */
+.page{
+    display:none;
+    min-height:100vh;
+    padding:40px;
+    text-align:center;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    z-index:10;
+}
+
+.page.active{
+    display:flex;
+}
+
+.page > *{
+    margin-bottom:15px;
+}
+
+/* ===== TITLE CUTOUT ===== */
+h1{
+    font-family:'Fredoka One', cursive;
+    font-size:3.2rem;
+    letter-spacing:2px;
+    color:#fff;
+    text-shadow:
+        3px 3px 0 #ff6f91,
+        6px 6px 0 #ff9671,
+        9px 9px 0 rgba(0,0,0,0.15);
+}
+
+/* TEXT */
+p{
+    font-size:20px;
+    max-width:600px;
+    line-height:1.5;
+}
+
+/* BUTTON */
+button{
+    font-family:'Baloo 2', cursive;
+    padding:15px 35px;
+    border:none;
+    border-radius:40px;
+    background:#ff4f81;
+    color:#fff;
+    font-size:20px;
+    cursor:pointer;
+    margin:10px;
+    box-shadow:0 6px 0 #d83a66, 0 10px 20px rgba(0,0,0,0.3);
+    transition:0.2s ease;
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+button:active{
+    transform:translateY(3px);
+    box-shadow:0 3px 0 #d83a66;
+}
+
+.btn-group{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.hidden{display:none;}
+
+/* ===== SLIDER ===== */
+.slider{
+    width:100%;
+    overflow:hidden;
+    margin:30px auto;
+}
+
+.slider-track{
+    display:flex;
+    width:max-content;
+    animation:slideRight 18s linear infinite;
+}
+
+.slider-track img{
+    width:190px;
+    height:230px;
+    object-fit:cover;
+    margin:0 12px;
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.4);
+}
+
+@keyframes slideRight{
+    from{transform:translateX(-50%);}
+    to{transform:translateX(0);}
+}
+
+/* ===== VIDEO STYLE ===== */
+video{
+    width:9cm;
+    height:6cm;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* ===== MUSIC ICON ===== */
+#musicIcon{
+    position:fixed;
+    top:20px;
+    right:20px;
+    font-size:30px;
+    z-index:50;
+    pointer-events:none;
+    animation:bounce 2s infinite;
+}
+@keyframes bounce{
+    50%{transform:translateY(-10px);}
+}
+
+/* ===== MUSIC PLACEHOLDER ===== */
+.music-video{
+    width:9cm;
+    height:6cm;
+    border-radius:10px;
+    background:rgba(0,0,0,0.25);
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    color:#fff;
+}
+.music{
+    font-size:30px;
+    animation:bounce 2s infinite;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+</audio>
+
+<!-- MUSIC ICON -->
+<div id="musicIcon">🎵</div>
+
+<!-- CONFETTI -->
+<script>
+for(let i=0;i<80;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=`hsl(${Math.random()*360},100%,70%)`;
+    c.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(c);
+}
+</script>
+
+<!-- BALLOON & FLOWER -->
+<script>
+for(let i=0;i<6;i++){
+    const b=document.createElement("div");
+    b.className="balloon";
+    b.style.left=Math.random()*100+"vw";
+    b.style.background=`hsl(${Math.random()*360},80%,70%)`;
+    document.body.appendChild(b);
+
+    const f=document.createElement("div");
+    f.className="flower";
+    f.textContent="🌸";
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*100+"vh";
+    document.body.appendChild(f);
+}
+</script>
+
+<!-- OPEN -->
+<div class="page active" id="open">
+    <h1>Click Here To Open</h1>
+    <button onclick="openPage('page1')">Open Surprise ❤</button>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+    <h1>Happy Birthday Baby Siloyoo!!!</h1>
+    <p>I love you so so muchhh babyy, may baby sayang kita jugak hehe ❤</p>
+
+    <button onclick="toggleShow('cake')">🍰 Tap For Cake</button>
+    <div id="cake" class="hidden">
+        <img src="cake.jpg" width="200">
+    </div>
+
+    <button onclick="toggleShow('flowerBox')">💐 Tap For Flowers</button>
+    <div id="flowerBox" class="hidden">
+        <img src="flowers.jpg" width="200">
+    </div>
+
+    <button onclick="openPage('page2')">🎉 Surprise</button>
+    <button onclick="openPage('page3')">🎵 This Song Reminds Me Of You</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <h1>TADAAAA</h1>
+
+    <video controls>
+        <source src="video.mp4" type="video/mp4">
+    </video>
+
+    <div class="slider">
+        <div class="slider-track">
+            <img src="image1.jpg"><img src="image2.jpg"><img src="image3.jpg">
+            <img src="image4.jpg"><img src="image5.jpg">
+            <img src="image1.jpg"><img src="image2.jpg"><img src="image3.jpg">
+            <img src="image4.jpg"><img src="image5.jpg">
+        </div>
+    </div>
+
+    <button onclick="openPage('page1')">⬅ Back</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <h1>This Song Reminds Me Of You</h1>
+
+    <video class="music-video" controls>
+        <source src="lagu.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div class="music">🎵 🎶 🎧</div>
+
+    <div class="btn-group">
+        <button onclick="openPage('page1')">⬅ Back</button>
+        <button onclick="openPage('page4')">➡ Next</button>
+    </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+    <h1>That’s All From Me</h1>
+    <p>Terima kasih sebab selalu ada dengan manjaaa, babai jumpa lagi 💖</p>
+
+    <button onclick="openPage('open')">🔁 Open Again</button>
+</div>
+
+<script>
+function openPage(id){
+    // Hide semua page
+    document.querySelectorAll('.page').forEach(p=>{
+        p.classList.remove('active');
+    });
+
+    // Show page yang dipilih
+    const page = document.getElementById(id);
+    page.classList.add('active');
+
+    // Reset cake dan flower supaya hidden
+    document.querySelectorAll('#cake, #flowerBox').forEach(el=>{
+        el.classList.add('hidden');
+    });
+
+    // Stop semua video dan reset ke awal
+    document.querySelectorAll('video').forEach(video=>{
+        video.pause();
+        video.currentTime = 0;
+    });
+
+    // Manage background music
+    const bgMusic = document.getElementById('bgMusic');
+    const musicIcon = document.getElementById('musicIcon');
+    const videoInPage = page.querySelector('video');
+
+    if(videoInPage){
+        bgMusic.pause();
+        musicIcon.style.color = "#aaa"; // kelabu bila pause
+    }else{
+        bgMusic.play();
+        musicIcon.style.color = "#fff"; // putih bila main
+    }
+}
+
+// Toggle show cake/flower
+function toggleShow(id){
+    document.getElementById(id).classList.toggle('hidden');
+}
+
+// Auto pause bgMusic bila video main
+document.querySelectorAll('video').forEach(video=>{
+    video.addEventListener('play', ()=>{
+        const bgMusic = document.getElementById('bgMusic');
+        const musicIcon = document.getElementById('musicIcon');
+        bgMusic.pause();
+        musicIcon.style.color = "#aaa";
+    });
+    video.addEventListener('pause', ()=>{
+        const bgMusic = document.getElementById('bgMusic');
+        const musicIcon = document.getElementById('musicIcon');
+        bgMusic.play();
+        musicIcon.style.color = "#fff";
+    });
+});
+
+// Auto play bgMusic on load
+window.addEventListener('load', ()=>{
+    document.getElementById('bgMusic').play().catch(()=>{});
+});
+</script>
+
+</body>
+</html>
